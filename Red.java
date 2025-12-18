@@ -1,40 +1,53 @@
- import java.util.ArrayList;
+import java.util.ArrayList;
 
- public class Red {
+public class Red {
         ArrayList<Nodo> nodos;
 
-        Red() {
-             // TODO: Realizar constructor
-        }
+      public Red() {
+        nodos = new ArrayList<>();
+    }
 
-        void agregarNodo(Nodo n) {
-            // TODO: añade nodo a la red
+    public void agregarNodo(Nodo n) {
+        if (!nodos.contains(n)) {
+            nodos.add(n);
         }
+    }
+    public void conectar(Nodo a, Nodo b) {
+        a.conectar(b);
+        b.conectar(a);
+    }
 
-        void conectar(Nodo a, Nodo b) {
-            // TODO: conecta a <-> b (bidireccional)
+    public void mostrar() {
+        System.out.println("=== GRAFO ===");
+        for (Nodo n : nodos) {
+            System.out.println(n.getNombre() + " --> " + n.getVecinos());
         }
+    }
 
-        
-        void mostrar() {
-            // TODO: imprime topología (nodo -> vecinos)
-        }
-        
-        void resetCompromisos() {
-            // TODO: poner comprometido=false a todos los nodos
-        }
 
-        void escanearDesde(Nodo origen) {
-            // TODO: BFS desde origen - https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/
-            // Reglas:
-            // - si un nodo visitado es vulnerable => comprometido=true
-            // - si un nodo visitado es firewall => NO se propaga a sus vecinos
+     
+    void resetCompromisos() {
+        for (Nodo n : nodos){
+            n.setComprometido(false);
+            n.setVisitado(false);
         }
+    }
 
-        Nodo buscarPorIP(String ip) {
-            // Buscar por IP (iterar nodos)
-            return null;
+    void escanearDesde(Nodo origen) {
+        // TODO: BFS desde origen - https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/
+        // Reglas:
+        // - si un nodo visitado es vulnerable => comprometido=true
+        // - si un nodo visitado es firewall => NO se propaga a sus vecinos
+    }
+
+    Nodo buscarPorIP(String ip) {
+        for( Nodo n : nodos){
+            if (n.getIp().equals(ip)){
+                return n;
+            }
         }
+        return null;
+    }
   
         int contarVulnerablesAlcanzables(Nodo origen) {
             // Contar vulnerables alcanzables desde origen (BFS)
@@ -50,4 +63,4 @@
             // Obtener nodos aislados (vecinos.size()==0)
             return new ArrayList<>();
         }
-    }
+}

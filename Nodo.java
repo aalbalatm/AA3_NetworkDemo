@@ -8,50 +8,48 @@ public class Nodo {
     boolean comprometido;
     ArrayList<Nodo> vecinos;
 
-    Nodo(String nombre, String ip, boolean firewall, boolean vulnerable) {
+    public Nodo(String nombre, String ip, boolean firewall, boolean vulnerable) {
         this.nombre = nombre;
-        this.vecinos = new ArrayList<>();
         this.ip = ip;
         this.firewall = firewall;
         this.vulnerable = vulnerable;
+        this.comprometido = false;
+        this.vecinos = new ArrayList<>();
     }
 
-
-        
     void conectar(Nodo otro) {
-         if (!vecinos.contains(otro)) {
+        if (!vecinos.contains(otro)) {
             vecinos.add(otro);
         }
-    
-    }
-     public String getNombre() {
-        return nombre;
-    }
-    
-    public String getIp() {
-        return ip;
-    }
-    
-    public boolean getVulnerable() {
-        return vulnerable;
     }
 
-    public boolean getComprometido() {
-        return comprometido;
+    public String getNombre() {
+         return nombre; 
     }
+    public String getIp() { 
+        return ip; 
     
-     public String getVecinos() {
-        String tmp = "";
-        for (Nodo v : vecinos) {
-            tmp += "[" + v.getNombre() + "] ";
-        }
-        return tmp;
+    }
+    public boolean isVulnerable() { 
+        return vulnerable; 
+    }
+    public boolean isComprometido() { 
+        return comprometido;
+     }
+    public ArrayList<Nodo> getVecinosList() { 
+        return vecinos; 
+    }
+
+    public void setComprometido(boolean v) {
+        comprometido = v;
     }
 
     @Override
     public String toString() {
-        // TODO: devolver algo tipo:
-        // "WebServer (172.16.0.10) [VULN] [PWN]" etc.
-        return "WebServer" + ip + "[" + vulnerable + "]" + "[" + comprometido + "]";
+        String s = nombre + " (" + ip + ")";
+        if (firewall) s += " [FW]";
+        if (vulnerable) s += " [VULN]";
+        if (comprometido) s += " [PWN]";
+        return s;
     }
 }
